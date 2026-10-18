@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Quantum Zoo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Spectral:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060f;--fg:#e8eaf6;--mut:#9a9fc0;--gd:#e8c872;--ln:rgba(255,255,255,.13);--ac:#a9b8ff;--a:8px;--b:13px;--c:21px;--d:34px;--e:55px;--f:89px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(55px + env(safe-area-inset-top,0px))}
+body{margin:0;color:var(--fg);font:300 16px/1.618 'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden;background:radial-gradient(38.2% 61.8% at 61.8% 38.2%,rgba(112,88,255,.24),transparent),radial-gradient(61.8% 38.2% at 14% 80%,rgba(40,170,200,.13),transparent),var(--bg)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--b) + env(safe-area-inset-top,0px)) var(--c) var(--b);background:rgba(5,6,15,.62);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);border-bottom:1px solid var(--ln)}
+nav b{font:italic 300 21px Spectral,Georgia,serif}
+nav a,nav button{color:var(--mut);text-decoration:none;font:inherit;font-size:13px;margin-left:var(--c);background:none;border:0;padding:0;cursor:pointer}
+nav button{border:1px solid var(--gd);color:var(--gd);border-radius:99px;padding:5px var(--b)}
+nav button.on{background:var(--gd);color:var(--bg)}
+header,section,footer{position:relative;z-index:1;max-width:987px;margin:auto;padding:var(--f) var(--c)}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+h1,h2,.sy,.yr,.f,.chip span,.q h3{font-family:Spectral,Georgia,serif;font-weight:300}
+h1{font-size:clamp(55px,17vw,89px);line-height:1;margin:0 0 var(--c);letter-spacing:-.02em;animation:up 1.3s both}
+h2{font-size:clamp(34px,9vw,55px);line-height:1.1;margin:0 0 var(--b)}
+.lead{color:var(--mut);max-width:34em;font-size:17px;margin:0 0 var(--c)}
+header .lead{font-size:21px;animation:up 1.3s .21s both}
+.go{display:inline-block;padding:var(--b) var(--d);border:1px solid var(--gd);border-radius:99px;color:var(--gd);text-decoration:none;width:max-content;transition:.4s;animation:up 1.3s .34s both}
+.go:hover{background:var(--gd);color:var(--bg)}
+@keyframes up{from{opacity:0;transform:translateY(21px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pop{from{opacity:0;transform:translateX(-13px)}}
+.tabs{display:flex;gap:var(--a);flex-wrap:wrap;margin-bottom:var(--b)}
+.tabs button{font:inherit;font-size:14px;color:var(--mut);background:none;border:1px solid var(--ln);border-radius:99px;padding:var(--a) var(--c);cursor:pointer;transition:.4s}
+.tabs .on{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.car{display:flex;gap:var(--b);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--a) 0 var(--b);scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.chip{flex:0 0 38%;max-width:233px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--fg);border-radius:var(--c);padding:var(--b) var(--a);font:inherit;font-size:13px;cursor:pointer;opacity:.55;transition:.5s}
+.chip span{color:var(--ac);font-size:34px;font-style:italic;line-height:1.1}
+.chip small{color:var(--mut);font-size:12px}
+.chip.on{opacity:1;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:0 0 34px -8px var(--ac)}
+.pn{display:grid;gap:var(--d);border:1px solid var(--ac);background:rgba(5,6,15,.72);border-radius:var(--d);padding:var(--c);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);box-shadow:0 55px 89px -55px var(--ac);transition:opacity .23s,transform .23s,filter .23s,border-color .6s,box-shadow .6s}
+.pn.out{opacity:0;transform:translateY(21px) scale(.97);filter:blur(13px)}
+@media(min-width:760px){.pn{grid-template-columns:1fr 1.618fr;padding:var(--d)}}
+#mc{width:100%;aspect-ratio:1.618;display:block;border-radius:var(--c)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--a);margin-top:var(--b)}
+.st div{border:1px solid var(--ln);border-radius:var(--b);padding:var(--a) 3px;text-align:center}
+.st b{display:block;font:300 21px/1.3 Spectral,Georgia,serif}
+.st small{font-size:12px;color:var(--mut)}
+.rl{position:relative;height:34px;margin-top:var(--c);border-bottom:1px solid var(--ln)}
+.rl i{position:absolute;bottom:-6px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--ac);box-shadow:0 0 21px 5px var(--ac);transition:left 1s cubic-bezier(.2,.7,.2,1)}
+.rl u{position:absolute;bottom:var(--b);font-size:11px;color:var(--mut);text-decoration:none;transform:translateX(-50%)}
+.fl{font-size:13px;color:var(--mut);margin-top:var(--b)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--b)}
+.yr{font-size:55px;line-height:1;color:var(--ac)}
+.by{font-weight:400}
+.sy{font-size:55px;font-style:italic;color:var(--ac);line-height:1}
+.steps{position:relative;list-style:none;margin:var(--c) 0 0;padding:0 0 0 var(--d)}
+.steps:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--ac),transparent);transform-origin:top;animation:grow .9s both}
+.steps li{position:relative;margin-bottom:var(--c);animation:pop .8s both}
+.steps li:before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.steps h4{margin:0;font:500 14px 'Hanken Grotesk',sans-serif;color:var(--ac)}
+.steps p{margin:0}
+.q{display:grid;gap:var(--c);padding:var(--d) 0;border-top:1px solid var(--ln)}
+@media(min-width:760px){.q{grid-template-columns:1fr 1.618fr;align-items:center}}
+.q h3{margin:0;font-size:34px;line-height:1.15}
+.q small{color:var(--mut);display:block;font-size:13px}
+.f{font-size:clamp(29px,7vw,34px);font-style:italic;color:var(--gd);padding:var(--a) 0;overflow-x:auto;white-space:nowrap}
+.q p{margin:0}
+.ev{width:100%;aspect-ratio:1.618;display:block;border-radius:var(--c);background:rgba(255,255,255,.03)}
+footer{color:var(--mut);font-size:13px;text-align:center}
+.lab{display:grid;gap:var(--c);margin-top:var(--d);padding:var(--c);border:1px solid var(--ln);border-radius:var(--d);background:rgba(5,6,15,.72);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+@media(min-width:760px){.lab{grid-template-columns:1.618fr 1fr;padding:var(--d)}.lab.r{grid-template-columns:1fr 1.618fr}}
+.lab canvas{width:100%;aspect-ratio:1.618;display:block;border-radius:var(--c);background:rgba(255,255,255,.03)}
+#lab{cursor:pointer}#mc{cursor:pointer}
+.lab h3{margin:0 0 var(--a);font:300 34px/1.15 Spectral,Georgia,serif}
+.lab p{margin:0 0 var(--b)}
+.lab label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.lab input,.rg{width:100%;accent-color:var(--gd);margin:var(--a) 0 var(--b)}
+.btn{font:inherit;font-size:14px;color:var(--gd);background:none;border:1px solid var(--gd);border-radius:99px;padding:var(--a) var(--c);cursor:pointer;transition:.4s}
+.btn:hover{background:var(--gd);color:var(--bg)}
+.lit{display:flex;flex-wrap:wrap;gap:var(--a);margin-bottom:var(--b)}
+.lit button{font:italic 300 21px Spectral,Georgia,serif;min-width:34px;height:34px;border-radius:99px;border:1px solid var(--ln);background:none;color:var(--fg);opacity:.35;cursor:pointer;transition:.4s}
+.lit .on{opacity:1;background:var(--k);border-color:var(--k);color:#05060f}
+.lk{font:inherit;font-size:13px;color:var(--gd);background:none;border:0;padding:0;margin-top:var(--a);cursor:pointer;text-decoration:underline}
+@media(max-width:560px){nav a{display:none}}
+.lit.rd button{opacity:.8;font:300 13px 'Hanken Grotesk',sans-serif;padding:0 var(--b)}
+.lit.rd .on{opacity:1}
+.dd{display:grid;gap:var(--b);grid-template-columns:repeat(auto-fit,minmax(233px,1fr))}
+.dd a{display:block;border:1px solid var(--ln);border-radius:var(--c);padding:var(--c);color:var(--fg);text-decoration:none;background:rgba(5,6,15,.72);transition:.4s}
+.dd a:hover{border-color:var(--gd);transform:translateY(-3px)}
+.dd b{display:block;font:300 21px/1.3 Spectral,Georgia,serif;color:var(--gd)}
+.dd small{color:var(--mut);display:block;font-size:12px}
+.dd p{margin:var(--a) 0 0;font-size:14px}
+.sb{font:300 34px/1.15 Spectral,Georgia,serif;margin:var(--d) 0 var(--b)}
+:focus-visible{outline:2px solid var(--gd);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="bg"></canvas>
+<nav><b>Quanta</b><div><a href="#zoo">Particles</a><a href="#how">How we find them</a><a href="#eq">Equations</a><a href="#deeper">Dive deeper</a><button id="tour" aria-pressed="false">Play tour</button></div></nav>
+<header><h1>The Quantum Zoo</h1><p class="lead">All 17 fundamental particles and five quantum equations, each in plain words, a moving picture and an honest look at where the simple story breaks.</p><a class="go" href="#zoo">Begin the tour</a></header>
+<section id="zoo"><h2>The particles</h2><div class="tabs" id="tabs"></div><p class="lead" id="gl"></p><div class="car" id="car"></div>
+<div class="pn" id="pn"><div><canvas id="mc" role="img" aria-label="Animated picture of the selected particle; tap to poke it"></canvas><div class="st" id="st"></div><div class="rl" id="rl"><i id="dot"></i><u style="left:8%">eV</u><u style="left:32%">keV</u><u style="left:56%">MeV</u><u style="left:80%">GeV</u></div><div class="fl">The ruler is logarithmic: each tick is 1,000 times heavier than the last.</div><div class="fl" id="fl"></div></div>
+<div><div class="hd" id="hd"></div><ol class="steps" id="stp"></ol></div></div></section>
+<section id="how"><h2>How we find them</h2><p class="lead">Particles are far too small to see. We smash things together, record the debris and look for what should not be there. The positron (1932) and muon (1936) appeared in cosmic-ray tracks, quarks in scattering at SLAC, neutrinos near reactors and beams, and the W, Z, top and Higgs in colliders.</p>
+<div class="lab"><canvas id="lab" role="img" aria-label="A collision with particle tracks curving out of the centre"></canvas><div><h3>Smash</h3><p>More energy lets heavier particles appear (E = mc²). Tap a particle to see what it takes, then tap the picture to collide again.</p><label><span>Collision energy</span><b id="ev0"></b></label><input id="en" type="range" min="5" max="13.2" step=".05" value="9" aria-label="Collision energy"><div class="lit" id="lit"></div><button class="btn" id="sm">Smash</button><div class="lit rd" id="rc" style="--k:#e8c872;margin-top:13px"></div><p class="fl"></p></div></div>
+<div class="lab r"><div><h3>Hunt the bump</h3><p>Every measurement carries random noise. A real particle adds a pile-up at one mass that grows faster than the noise. Record more collisions and watch the Higgs emerge near 125 GeV.</p><label><span>Collisions recorded</span><b id="dn0"></b></label><input id="dn" type="range" min="2" max="7.5" step=".02" value="3" aria-label="Collisions recorded"><p class="fl" id="sg"></p><div class="lit rd" id="rh" style="--k:#e8c872"></div><p class="fl"></p></div><canvas id="hist" role="img" aria-label="Data minus background in sigma units by mass, with a bump near 125 GeV"></canvas></div></section>
+<section id="eq"><h2>Five equations</h2><div id="eqs"></div></section>
+<section id="deeper"><h2>Dive deeper</h2><p class="lead">Trusted places to go next, each in a line. Links open in a new tab.</p>
+<div class="dd">
+<a href="https://home.cern/science/physics/standard-model" target="_blank" rel="noopener"><b>CERN: the Standard Model</b><small>home.cern</small><p>CERN’s own overview of the particles and the three forces the model covers, plus what it leaves open, such as gravity and why matter outweighs antimatter.</p></a>
+<a href="https://pdg.lbl.gov" target="_blank" rel="noopener"><b>Particle Data Group</b><small>pdg.lbl.gov</small><p>The reference tables behind masses and lifetimes like the ones on this page, kept up to date by an international collaboration.</p></a>
+<a href="https://particleadventure.org" target="_blank" rel="noopener"><b>The Particle Adventure</b><small>particleadventure.org</small><p>A friendly illustrated tour of particles, forces and experiments, built for beginners.</p></a>
+<a href="https://opendata.cern.ch" target="_blank" rel="noopener"><b>CERN Open Data</b><small>opendata.cern.ch</small><p>More than five petabytes of real collision data, with event displays and histograms you can try in a browser. Run your own bump hunt.</p></a>
+<a href="https://www.nobelprize.org/prizes/physics/" target="_blank" rel="noopener"><b>Nobel Prize in Physics</b><small>nobelprize.org</small><p>Lectures and biographies for many of the discoveries credited here.</p></a></div>
+<h3 class="sb">Latest from the field</h3>
+<div class="dd">
+<a href="https://www.katrin.kit.edu/1271.php" target="_blank" rel="noopener"><b>Neutrino mass: below 0.45 eV</b><small>KATRIN, published in Science, April 2025</small><p>Tritium decay measurements cap the electron neutrino’s mass at 0.45 eV (90% confidence), half the earlier limit. Oscillations imply at least about 0.05 eV, so a window remains.</p></a>
+<a href="https://home.web.cern.ch/tags/standard-model" target="_blank" rel="noopener"><b>The W boson, weighed again</b><small>CMS experiment, CERN news</small><p>CERN reports the most precise W mass measurement made at the LHC so far, in line with the Standard Model prediction.</p></a></div></section>
+<footer>The bump hunt and collider are teaching toys, not real data. The faint spiral behind the page is a golden spiral, and its stars sit at the golden angle (137.5°). Masses are rounded (Particle Data Group). Every fermion has an antiparticle. All matter also feels gravity, which the Standard Model leaves out; the graviton is hypothetical. Plain words first, then a picture, then the gap: the Feynman way.</footer>
+<script>
+const PHI=1.618,GN=['Quarks','Leptons','Force carriers','Higgs'],
+GL=['They feel the strong, electromagnetic and weak forces, and are never seen alone. They build protons and neutrons.','They never feel the strong force: three charged leptons and three neutrinos.','Forces are exchanges. The photon (electromagnetic), gluon (strong) and W and Z (weak) carry the three forces of the Standard Model.','The only known fundamental particle with no spin.'],
+FD=['strong, electromagnetic, weak, Higgs','electromagnetic, weak, Higgs','',''],
+RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+{g:0,gn:1,n:'Up',s:'u',y:1964,by:'Gell-Mann and Zweig; seen at SLAC, 1968–69',q:'+⅔',m:'2.2 MeV',e:6.3,sp:'½',c:'#ff9a3c',k:'q',v:1.4,w:'The lightest quark: two in every proton, one in every neutron.',p:'Pull two quarks apart and the strong force makes a new pair instead.',b:'Fractional charge sounded absurd, and no one has ever seen a free quark.'},
+{g:0,gn:1,n:'Down',s:'d',y:1964,by:'Gell-Mann and Zweig; seen at SLAC, 1968–69',q:'−⅓',m:'4.7 MeV',e:6.7,sp:'½',c:'#ff7a3c',k:'q',v:1.1,w:'Up’s partner: two in every neutron, one in every proton.',p:'A proton is a restless crowd of quarks and gluons; their motion energy is most of its weight.',b:'No size is found for a quark down to 10⁻¹⁸ m, yet a proton is 10⁻¹⁵ m wide.'},
+{g:0,gn:2,n:'Charm',s:'c',y:1974,by:'Richter (SLAC) and Ting (Brookhaven), independently',q:'+⅔',m:'1.27 GeV',e:9.1,sp:'½',c:'#ffb03c',k:'q',v:1.8,w:'A heavier copy of up, about 1.4 protons, gone in a blink.',p:'Same recipe as up, more mass: nature repeats its pattern.',b:'Nobody knows why there are exactly three generations.'},
+{g:0,gn:2,n:'Strange',s:'s',y:1964,by:'Gell-Mann and Zweig; Ω⁻ found at Brookhaven, 1964',q:'−⅓',m:'93 MeV',e:7.97,sp:'½',c:'#ff8f5a',k:'q',v:1.5,w:'A heavier cousin of down. Kaons, which contain it, lived oddly long.',p:'Only the slow weak force can change strangeness, so strange particles linger.',b:'Strange quarks flicker in and out of every proton: it is never just “up, up, down”.'},
+{g:0,gn:3,n:'Top',s:'t',y:1995,by:'CDF and DØ, Fermilab',q:'+⅔',m:'173 GeV',e:11.24,sp:'½',c:'#ff6a2e',k:'q',v:2.4,w:'The heaviest known particle, about a gold atom. It lives ~5×10⁻²⁵ s.',p:'It decays before the strong force can bind it, so we see only its debris.',b:'Its Higgs coupling is nearly 1, the largest of any particle. Why is open.'},
+{g:0,gn:3,n:'Bottom',s:'b',y:1977,by:'Lederman’s team, Fermilab',q:'−⅓',m:'4.18 GeV',e:9.62,sp:'½',c:'#ffa24a',k:'q',v:2,w:'About 4.5 protons; lives ~1.5 trillionths of a second.',p:'Its particles fly a few millimetres, so detectors see the kink where they break up.',b:'Its decays are a prime place to ask why matter beats antimatter.'},
+{g:1,gn:1,n:'Electron',s:'e⁻',y:1897,by:'J. J. Thomson, Cambridge',q:'−1',m:'0.511 MeV',e:5.71,sp:'½',c:'#3fcf8e',k:'o',N:3,v:2.2,w:'Carrier of negative charge: in a wire it is electricity, shared between atoms it is chemistry.',p:'Not a ball circling the nucleus but a fuzzy cloud of where it is likely to be.',b:'Ask “where exactly?” and nature answers only in odds.'},
+{g:1,gn:1,n:'Electron neutrino',s:'ν<sub>e</sub>',y:1956,by:'Cowan and Reines (predicted by Pauli, 1930), Savannah River',q:'0',m:'< 0.5 eV',e:-.3,sp:'½',c:'#7be0b0',k:'n',v:.35,f:'weak force only',w:'Nearly massless and chargeless: ~60 billion solar neutrinos cross each cm² of you every second.',p:'A ghost: a few-MeV neutrino could cross about a light-year of lead.',b:'The Standard Model said massless, but flavours change in flight (Super-Kamiokande, 1998), which needs mass. All three are below ~0.5 eV.'},
+{g:1,gn:2,n:'Muon',s:'μ⁻',y:1936,by:'Anderson and Neddermeyer, Caltech',q:'−1',m:'105.7 MeV',e:8.02,sp:'½',c:'#39d6a6',k:'o',N:1,v:1.3,w:'An electron 207 times heavier, gone in 2.2 millionths of a second.',p:'Cosmic-ray muons reach the ground because time dilation stretches their lives.',b:'Rabi asked “Who ordered that?” The puzzle remains.'},
+{g:1,gn:2,n:'Muon neutrino',s:'ν<sub>μ</sub>',y:1962,by:'Lederman, Schwartz and Steinberger, Brookhaven',q:'0',m:'< 0.5 eV',e:-.3,sp:'½',c:'#5fd0a0',k:'n',v:.5,f:'weak force only',w:'Travels with the muon: the two are made together in weak decays.',p:'Flavour is a name tag: hit a nucleus and it makes a muon, never an electron.',b:'Each flavour is a blend of three mass states, so neutrinos change type in flight.'},
+{g:1,gn:3,n:'Tau',s:'τ⁻',y:1975,by:'Perl and colleagues, SLAC',q:'−1',m:'1.777 GeV',e:9.25,sp:'½',c:'#6fdc6f',k:'o',N:1,v:1.8,w:'About 3,500 electrons, nearly 2 protons; lives 0.3 trillionths of a second.',p:'The only lepton heavy enough to decay into quarks, leaving a spray in detectors.',b:'A third copy of the electron recipe. Nobody ordered it either.'},
+{g:1,gn:3,n:'Tau neutrino',s:'ν<sub>τ</sub>',y:2000,by:'DONUT collaboration, Fermilab',q:'0',m:'< 0.5 eV',e:-.3,sp:'½',c:'#8be88f',k:'n',v:.7,f:'weak force only',w:'The tau’s partner, and the last matter particle seen directly.',p:'A ghost of a ghost: only rarely does it strike a nucleus and make a tau.',b:'The Z at CERN’s LEP shows exactly three light neutrino types.'},
+{g:2,n:'Photon',s:'γ',y:1905,by:'Einstein, after Planck (1900); named by G. N. Lewis, 1926',q:'0',m:'0',e:null,sp:'1',c:'#5ab0ff',k:'w',f:'every electrically charged particle',w:'A packet of light that also carries the electromagnetic force.',p:'Skaters tossing a ball: each throw passes on momentum. A loose picture only.',b:'It interferes like a wave yet clicks like a particle: neither word alone fits.'},
+{g:2,n:'Gluon',s:'g',y:1979,by:'TASSO, MARK-J, PLUTO and JADE, PETRA, DESY',q:'0',m:'0',e:null,sp:'1',c:'#4d8dff',k:'g',f:'quarks and other gluons',w:'The glue of the strong force, holding quarks inside protons and neutrons.',p:'Gluons carry colour charge themselves, so they tug on each other and the pull does not weaken as you separate quarks.',b:'Eight kinds; the “colours” are only labels. Why quarks stay confined is unproven.'},
+{g:2,n:'Z boson',s:'Z',y:1983,by:'UA1 and UA2 (Rubbia, van der Meer), CERN',q:'0',m:'91.19 GeV',e:10.96,sp:'1',c:'#3ec6ff',k:'z',v:1,f:'weak force, Higgs',w:'The neutral, heavy carrier of the weak force: about 97 protons.',p:'A photon that put on weight. Lent for an instant, it limits the weak force to ~10⁻¹⁸ m.',b:'Its invisible decays show nature has exactly three light neutrino types.'},
+{g:2,n:'W boson',s:'W',y:1983,by:'UA1 and UA2 (Rubbia, van der Meer), CERN',q:'±1',m:'80.4 GeV',e:10.9,sp:'1',c:'#6f9bff',k:'z',v:1.6,f:'electromagnetic, weak, Higgs',w:'The charged weak carrier: it turns a down quark into an up, a neutron into a proton.',p:'Down becomes up by emitting a W⁻, so charge is conserved.',b:'Only left-handed particles feel it: Wu’s 1956–57 cobalt-60 experiment proved the weak force is not mirror-symmetric.'},
+{g:3,n:'Higgs boson',s:'H',y:2012,by:'ATLAS and CMS, LHC (predicted 1964)',q:'0',m:'125 GeV',e:11.1,sp:'0',c:'#d96bff',k:'h',f:'W, Z and every massive particle',w:'A ripple in the field that gives the W, Z and electron their mass.',p:'A party: a celebrity gets mobbed and slows (heavy), a stranger slips through (light).',b:'Most of a proton’s mass is strong-force energy, not Higgs.'}];
+const E=[
+['E = hν','Planck–Einstein relation','Planck 1900 · Einstein 1905','A photon’s energy is its frequency ν times Planck’s constant h (6.626×10⁻³⁴ J·s). Wiggle faster, carry more: one ultraviolet photon can break a bond in your skin; a radio photon cannot.'],
+['λ = h / p','de Broglie wavelength','de Broglie 1924 · Davisson and Germer 1927','Anything that moves has a wavelength: h over momentum p. An electron sped up by 100 V has λ ≈ 0.12 nm, atom-sized, so it diffracts. A thrown baseball has about 10⁻³⁴ m.'],
+['Δx · Δp ≥ ħ/2','Heisenberg uncertainty principle','Heisenberg 1927 · Kennard 1927','Squeeze a wave into less space and its momentum spreads out. It is not clumsy equipment: a short pulse simply has no single wavelength. ħ is h ÷ 2π.'],
+['iħ ∂ψ/∂t = Ĥψ','Schrödinger equation','Schrödinger 1926 · Born 1926','The wave function ψ holds everything we can know about a particle; the equation says how it changes in time, steered by total energy Ĥ. |ψ|² is the probability density of finding it at each spot.'],
+['(iγ<sup>μ</sup>∂<sub>μ</sub> − m)ψ = 0','Dirac equation (ħ = c = 1)','Dirac 1928 · positron found by Anderson 1932','Quantum mechanics meets relativity for the electron. Spin ½ falls out automatically, and so does a mirror twin: the antielectron, found as the positron.']];
+const EC=['The wave is a photon: faster wiggle, taller bar, more energy.','The curve is the electron’s matter wave: the faster it moves, the tighter the ripples.','Top curve: how well the position is known. Bottom: the spread of momentum. Squeeze one and the other widens.','The ripple is ψ travelling as a packet; the shaded hill is |ψ|², the odds of finding it at each spot.','Green and pink dots are an electron and positron, born together, flying apart, then annihilating in a flash.'];
+const $=s=>document.querySelector(s),bg=$('#bg'),mc=$('#mc');
+let G=0,I=0,T=0,cur=P[0],bump=1,tour=0,tm;
+const L=()=>P.filter(p=>p.g==G);
+function cx(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=(w*d|0)){c.width=w*d;c.height=h*d}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]}
+/* space: golden-angle (phyllotaxis) galaxy + golden spiral + twinkling stars */
+const N=377,S=Array.from({length:89},()=>[Math.random(),Math.random(),Math.random()*1.4+.4,Math.random()*2+.5,Math.random()*6]);
+function sky(t){const[g,w,h]=cx(bg),X=w*.618,Y=h*.382,R=Math.min(w,h)*.5;
+for(const s of S){g.globalAlpha=.3+.7*Math.abs(Math.sin(t*s[3]+s[4]));g.fillStyle='#fff';g.fillRect(s[0]*w,s[1]*h,s[2],s[2])}
+const k=R/Math.sqrt(N),rot=t*.03;
+for(let n=1;n<N;n++){const r=k*Math.sqrt(n),a=n*2.39996+rot;g.globalAlpha=.9-n/N*.5;g.fillStyle=`hsl(${48+n/N*190},85%,${78-n/N*22}%)`;g.beginPath();g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.618,1.6-n/N,0,7);g.fill()}
+g.globalAlpha=.16;g.strokeStyle='#e8c872';g.lineWidth=1;g.beginPath();
+for(let i=0;i<=233;i++){const th=i/233*5*Math.PI,r=R/123*Math.pow(PHI,th*2/Math.PI),a=th+rot*3;i?g.lineTo(X+Math.cos(a)*r,Y+Math.sin(a)*r*.618):g.moveTo(X+Math.cos(a)*r,Y+Math.sin(a)*r*.618)}g.stroke();
+const u=(t%13)/1.3;if(u<1){g.globalAlpha=.8*(1-u);g.strokeStyle='#fff';g.beginPath();g.moveTo(w*.9-u*w*.5,h*.08+u*h*.3);g.lineTo(w*.9-u*w*.5+55,h*.08+u*h*.3-18);g.stroke()}g.globalAlpha=1}
+/* particle picture */
+function orb(t){const[g,w,h]=cx(mc),p=cur,X=w/2,Y=h/2,v=p.v||1,B=bump;bump*=.95;const R=h*.45+B*21,gr=g.createRadialGradient(X,Y,0,X,Y,R);
+gr.addColorStop(0,p.c+'aa');gr.addColorStop(1,p.c+'00');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle=g.strokeStyle=p.c;g.lineWidth=2;const k=p.k;
+if(k=='w'){g.beginPath();for(let i=0;i<=w;i+=3){const y=Y+Math.sin(i/21-t*5)*(h*.22+B*13)*Math.sin(i/w*3.14);i?g.lineTo(i,y):g.moveTo(i,y)}g.stroke()}
+else if(k=='n'){g.globalAlpha=.25;g.fillRect(X-8,13,16,h-26);g.globalAlpha=1;for(let j=0;j<3;j++){const u=((t*v+j/3)%1)*(w+80)-40,y=Y+Math.sin(j*2.1)*h*.2;g.globalAlpha=.3;g.fillRect(u-47,y-1,47,2);g.globalAlpha=1;g.beginPath();g.arc(u,y,4,0,7);g.fill()}
+const b=((t*.5)%1)*(X-8);g.fillStyle='#9a9fc0';g.beginPath();g.arc(b<X-21?b:2*(X-21)-b,Y,5,0,7);g.fill()}
+else if(k=='h'){for(let i=0;i<21;i++)for(let j=0;j<8;j++){const u=(i+.5)*w/21,y=13+j*(h-26)/7,r=Math.hypot(u-X,y-Y);g.beginPath();g.arc(u,y+Math.sin(r/13-t*4)*(5+B*9)*Math.exp(-r/(h*.7)),2,0,7);g.fill()}}
+else if(k=='q'||k=='g'){const r=h*.2+B*13,q=[0,1,2].map(i=>{const a=t*v+i*2.094;return[X+Math.cos(a)*r,Y+Math.sin(a)*r]});g.lineWidth=k=='g'?3:1.5;g.beginPath();
+q.forEach((a,i)=>{const b=q[(i+1)%3];if(k=='g'){for(let s=0;s<=20;s++){const f=s/20,x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f+Math.sin(f*25-t*9)*5;s?g.lineTo(x,y):g.moveTo(x,y)}}else{g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1])}});g.stroke();
+q.forEach((a,i)=>{g.fillStyle=['#ff4d4d','#3ee07a','#4d8dff'][i];g.beginPath();g.arc(a[0],a[1],9,0,7);g.fill()})}
+else if(k=='z'){g.beginPath();g.arc(X,Y,8+B*6,0,7);g.fill();for(let i=0;i<4;i++){const u=(t*v*.3+i/4)%1;g.globalAlpha=Math.max(0,.7-u*1.4);g.beginPath();g.arc(X,Y,10+u*h*.34,0,7);g.stroke()}g.globalAlpha=1}
+else{g.beginPath();g.arc(X,Y,6+B*6,0,7);g.fill();for(let i=0;i<p.N;i++){const r=h*.2+i*h*.1+B*13,a=t*v*(1-i*.2)+i*6.283/p.N;g.globalAlpha=.25;g.lineWidth=1;g.beginPath();g.ellipse(X,Y,r*1.4,r*.8,0,0,7);g.stroke();g.globalAlpha=1;g.beginPath();g.arc(X+Math.cos(a)*r*1.4,Y+Math.sin(a)*r*.8,5,0,7);g.fill()}}}
+/* equation pictures */
+function eq(c,t){const[g,w,h]=cx(c),v=+c.dataset.v,Y=h/2,s=c.u==null?(Math.sin(t*.7)+1)/2:c.u,A=h*.26;g.lineWidth=2;g.strokeStyle=g.fillStyle='#e8c872';g.font='12px Hanken Grotesk';
+const wv=(f,a,ph,x1)=>{g.beginPath();for(let x=0;x<=x1;x+=2){const y=Y+Math.sin(x*f-ph)*a;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()};
+if(v==0){g.strokeStyle=g.fillStyle=`hsl(${260-s*230},90%,70%)`;wv(.04+s*.12,A,t*6,w*.8);const b=h*(.15+.7*s);g.fillRect(w*.88,h-8-b,w*.06,b);g.fillText('E',w*.88,h-b-14)}
+else if(v==1){const f=.03+.13*s;wv(f,A,t*4,w);g.fillText(s>.5?'fast: short wavelength':'slow: long wavelength',13,19)}
+else if(v==2){const sg=13+s*55,pg=1300/sg;g.fillText('where: Δx',13,19);g.fillText('how fast: Δp',13,h-8);g.globalAlpha=.8;g.beginPath();for(let x=0;x<=w;x+=2){const y=h*.46-Math.exp(-((x-w/2)**2)/(2*sg*sg))*h*.34;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.strokeStyle='#8fd0ff';g.beginPath();for(let x=0;x<=w;x+=2){const y=h-24-Math.exp(-((x-w/2)**2)/(2*pg*pg))*h*.34;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+else if(v==3){const c0=((t*55)%(w+200))-100;g.beginPath();for(let x=0;x<=w;x+=2){const e=Math.exp(-(((x-c0)/55)**2)),y=Y+Math.cos(x*.25-t*8)*e*h*.3;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.globalAlpha=.3;g.beginPath();g.moveTo(0,h-8);for(let x=0;x<=w;x+=2)g.lineTo(x,h-8-Math.exp(-2*(((x-c0)/55)**2))*h*.3);g.lineTo(w,h-8);g.fill();g.globalAlpha=1;g.fillText('|ψ|²',13,19)}
+else{const u=(t%4)/4,r=(u<.5?u:1-u)*2*w*.3,a=t*3;for(const[d,col]of[[1,'#3fcf8e'],[-1,'#ff7ab8']]){g.fillStyle=col;g.beginPath();g.arc(w/2+Math.cos(a)*r*d,Y+Math.sin(a)*r*d*.6,6,0,7);g.fill()}if(r<12){g.fillStyle='#fff';g.globalAlpha=1-r/12;g.beginPath();g.arc(w/2,Y,26-r,0,7);g.fill();g.globalAlpha=1}g.fillStyle='#e8c872';g.fillText('electron + positron: born and annihilated',13,19)}}
+/* UI */
+const tabs=()=>$('#tabs').innerHTML=GN.map((n,j)=>`<button class="${j==G?'on':''}" data-g="${j}">${n}</button>`).join('');
+function chips(){const l=L();$('#gl').textContent=GL[G];$('#car').innerHTML=l.length>1?l.map((p,j)=>`<button class="chip ${j==I?'on':''}" style="--ac:${p.c}" data-i="${j}"><span>${p.s}</span>${p.n}<small>${p.gn?'Generation '+['','I','II','III'][p.gn]:p.m}</small></button>`).join(''):''}
+function show(){const p=cur=L()[I];bump=1;$('#pn').style.setProperty('--ac',p.c);
+$('#hd').innerHTML=`<div><div class="yr">${p.y}</div><div class="by">${p.by}</div></div><div class="sy">${p.s}</div>`;
+$('#st').innerHTML=[['Charge',p.q],['Mass',p.m],['Spin',p.sp]].map(a=>`<div><b>${a[1]}</b><small>${a[0]}</small></div>`).join('');
+$('#dot').style.left=(p.e==null?0:(p.e+1)/12.5*100)+'%';$('#dot').title=p.e==null?'massless':'';
+$('#fl').innerHTML=`Interacts with: ${p.f||FD[p.g]}. Antiparticle: ${p.g<2?(p.n=='Electron'?'positron (e⁺)':'anti-'+p.n.toLowerCase()):p.n=='W boson'?'W⁺ and W⁻ are each other’s':p.n=='Gluon'?'the eight gluons include their own':'itself'}.`;
+$('#stp').innerHTML=[['In plain words',p.w],['Picture it',p.p],['Where the simple story breaks',p.b],['Found by',p.by+'<br><button class="lk" id="try">Try finding it in the collider</button>']].map((a,j)=>`<li style="animation-delay:${[130,210,340,550][j]}ms"><h4>${a[0]}</h4><p>${a[1]}</p></li>`).join('');$('#try').onclick=()=>{en.value=Math.max(5,th(p)+.02);lt();$('#how').scrollIntoView();setTimeout(smash,700)}}
+function swap(){const pn=$('#pn');pn.classList.add('out');setTimeout(()=>{show();pn.classList.remove('out')},233)}
+function stop(){if(tour)$('#tour').click()}
+mc.onpointerdown=()=>bump=2;
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d&&I+d>=0&&I+d<L().length){stop();I+=d;chips();swap();$('#car .on')?.scrollIntoView({inline:'center',block:'nearest'})}});
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){stop();G=+b.dataset.g;I=0;tabs();chips();swap()}};
+$('#car').onclick=e=>{const b=e.target.closest('.chip');if(b&&+b.dataset.i!=I){stop();I=+b.dataset.i;chips();swap()}};
+$('#tour').onclick=function(){tour=!tour;this.classList.toggle('on',tour);this.textContent=tour?'Pause tour':'Play tour';this.setAttribute('aria-pressed',tour);clearInterval(tm);if(tour){$('#zoo').scrollIntoView();tm=setInterval(()=>{const n=P[(P.indexOf(cur)+1)%P.length];G=n.g;I=L().indexOf(n);tabs();chips();swap();$('#car .on')?.scrollIntoView({inline:'center',block:'nearest'})},RM?9000:7000)}};
+$('#eqs').innerHTML=E.map((e,i)=>`<div class="q"><div><canvas class="ev" data-v="${i}"></canvas><input class="rg" type="range" min="0" max="1" step=".01" aria-label="Drag to change: ${e[1]}"><small>Drag to explore. ${EC[i]}</small></div><div><h3>${e[1]}</h3><small>${e[2]}</small><div class="f">${e[0]}</div><p>${e[3]}</p></div></div>`).join('');
+document.querySelectorAll('.rg').forEach((r,i)=>r.oninput=()=>{document.querySelectorAll('.ev')[i].u=+r.value});
+/* lab: collider + bump hunt */
+const lab=$('#lab'),hs=$('#hist'),en=$('#en'),dn=$('#dn'),fe=e=>{const v=10**e;return v>=1e12?(v/1e12).toFixed(1)+' TeV':v>=1e9?(v/1e9).toFixed(1)+' GeV':v>=1e6?(v/1e6).toFixed(1)+' MeV':(v/1e3|0)+' keV'},
+th=p=>p.e==null||p.e<0?-9:p.g<2?p.e+.301:p.e,
+ZR=Array.from({length:24},()=>Math.sqrt(-2*Math.log(Math.random()||.5))*Math.cos(6.283*Math.random()));
+let ev=null;
+$('#lit').innerHTML=P.map((p,j)=>`<button style="--k:${p.c}" data-j="${j}" title="${p.n}" aria-label="${p.n}">${p.s}</button>`).join('');
+function lt(){const E=+en.value;$('#ev0').textContent=fe(E);document.querySelectorAll('#lit button').forEach((b,j)=>b.classList.toggle('on',th(P[j])<=E))}
+function smash(){const E=+en.value,l=P.filter(p=>th(p)<=E),n=5+Math.round((E-5)*3.5);ev={t:T,r:Array.from({length:n},()=>{const p=l[Math.random()*l.length|0],c0=p.q[0],s=c0=='0'?0:c0=='+'?1:c0=='±'?(Math.random()<.5?1:-1):-1;return{a:Math.random()*6.283,k:s*(.006+Math.random()*.03),s,l:.45+Math.random()*.55,c:p.c,nu:p.k=='n'}})}}
+en.oninput=lt;$('#sm').onclick=lab.onclick=smash;
+$('#lit').onclick=e=>{const b=e.target.closest('button');if(b){en.value=Math.max(5,th(P[+b.dataset.j])+.02);lt();smash()}};
+lt();
+const RH=[['Bars','bars','Each bar is one slice of mass. Its height is how far the data sits above (up) or below (down) pure background, in σ: one typical noise size.'],['Zero line','zero','Zero means exactly what background alone predicts: no new particle.'],['5σ line','five','The usual bar for a discovery. A fluke this big happens about once in 3.5 million tries.'],['The bump','bump','A real particle piles events into a few neighbouring bars at its mass. Noise never repeats on the same spot, so the bump grows with the square root of the data while the noise stays the same size.']],
+RC=[['Bend','bend','A magnetic field bends charged particles. The bend direction shows the sign of the charge; a gentle bend means a fast particle, a tight one a slow particle (radius = momentum ÷ charge × field).'],['Dashed','dash','Neutral particles leave no track in the tracker, so they are drawn dashed and straight. Neutrinos draw nothing: they escape unseen and show up as missing energy.'],['Colours','col','Colour marks which particle was made. This is a cartoon: real quarks and gluons appear as sprays of ordinary particles. Fermions need twice their mass (a particle and antiparticle pair); the W, Z and Higgs can appear singly.']];
+let hl='',hc='';
+function tapl(id,A,set){const el=$('#'+id),p=el.nextElementSibling,d='Tap a label to see what it means.';p.textContent=d;el.innerHTML=A.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=A[+b.dataset.i],on=!b.classList.contains('on');el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.toggle('on',on);set(on?a[1]:'');p.textContent=on?a[2]:d}}
+tapl('rh',RH,v=>hl=v);tapl('rc',RC,v=>hc=v);
+function col(t){const[g,w,h]=cx(lab),X=w/2,Y=h/2,R=h*.47,u=ev?t-ev.t:-1;g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;for(let i=1;i<=3;i++){g.beginPath();g.arc(X,Y,R*i/3,0,7);g.stroke()}
+if(!ev||u<.5){const f=ev?u/.5:(Math.sin(t*2)+1)/4;g.fillStyle='#e8c872';for(const d of[-1,1]){g.beginPath();g.arc(X+d*w*.42*(1-f),Y,5,0,7);g.fill()}}
+else{const v=u-.5;g.fillStyle=`rgba(255,255,255,${Math.max(0,.9-v*2)})`;g.beginPath();g.arc(X,Y,6+v*40,0,7);g.fill();
+ev.r.forEach(r=>{if(r.nu)return;const bd=(hc=='bend'&&r.s)||(hc=='dash'&&!r.s);g.setLineDash(r.s?[]:[4,5]);g.strokeStyle=r.c;g.lineWidth=bd?4:2;g.globalAlpha=hc&&!bd?.35:1;g.beginPath();let x=X,y=Y,a=r.a;g.moveTo(x,y);const L=Math.min(1,v/.9)*R*r.l;for(let s=0;s<L;s+=4){a+=r.k;x+=Math.cos(a)*4;y+=Math.sin(a)*4;g.lineTo(x,y)}g.stroke()});g.setLineDash([]);g.globalAlpha=1}}
+function hist(){const[g,w,h]=cx(hs),N=10**+dn.value,n=24,Y=h/2,k=(h/2-26)/6,bw=w/n;let z2=0;
+$('#dn0').textContent=N>=1e6?(N/1e6).toFixed(1)+' million':Math.round(N).toLocaleString();
+const bars=ZR.map((z,i)=>{const m=105+(i+.5)*55/n,b=N*Math.exp(-(m-105)/32)/11.5,s=N*.00045*Math.exp(-(((m-125)/2)**2)/2);z2+=s*s/b;return[m,s/Math.sqrt(b)+z]}),Z=Math.sqrt(z2);
+g.font='12px Hanken Grotesk';g.lineWidth=hl=='zero'?3:1;g.strokeStyle=hl=='zero'?'#fff':'rgba(255,255,255,.2)';g.beginPath();g.moveTo(0,Y);g.lineTo(w,Y);g.stroke();
+g.setLineDash([4,4]);g.lineWidth=hl=='five'?3:1;g.strokeStyle=hl=='five'?'#e8c872':'rgba(232,200,114,.55)';g.beginPath();g.moveTo(0,Y-5*k);g.lineTo(w,Y-5*k);g.stroke();g.setLineDash([]);g.fillStyle='#9a9fc0';g.fillText('5σ: discovery',w-84,Y-5*k-5);
+if(hl=='bump'){g.fillStyle='rgba(217,107,255,.16)';g.fillRect(w*15/55,0,w*10/55,h)}
+bars.forEach(([m,p],i)=>{p=Math.max(-6,Math.min(6,p));g.fillStyle=Z>=5&&Math.abs(m-125)<3.5?'#d96bff':'#e8c872';g.globalAlpha=hl=='bars'?.65+.35*Math.sin(T*6):.85;g.fillRect(i*bw+2,p>0?Y-p*k:Y,bw-4,Math.abs(p)*k||1)});
+g.globalAlpha=1;g.fillStyle='#9a9fc0';g.fillText('105',3,h-6);g.fillText('125 GeV',w*.364-22,h-6);g.fillText('160',w-24,h-6);
+$('#sg').textContent=`Excess near 125 GeV: ${Z.toFixed(1)}σ. ${Z>=5?'Past 5σ, physicists call it a discovery.':'Not yet a discovery: that takes 5σ.'}`}
+tabs();chips();show();
+const vis=new Set;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));document.querySelectorAll('.ev').forEach(c=>io.observe(c));[mc,lab,hs].forEach(c=>io.observe(c));
+function loop(ms){T=RM?2:ms/1000;sky(T);vis.forEach(c=>c==mc?orb(T):c==lab?col(T):c==hs?hist():eq(c,T));requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
