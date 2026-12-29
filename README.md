@@ -1,22 +1,15 @@
 # The Quantum Zoo
 
-The 17 fundamental particles and five quantum equations in plain words.
+The particles of the Standard Model, what they make and how they behave, explained in plain words with interactive models.
 
-**Live site:** https://digital-builds-in.github.io/The-Quantum-zoo/
+**Live site:** https://digital-builds-in.github.io/The-Quantum-Zoo/
 
-![The Quantum Zoo home screen](screenshot.png)
-
-## What's inside
-
-- Each particle explained with a moving picture and where the simple story breaks
-- Guided tour
-- Bump hunt and collider teaching toys (not real data)
-- Links to CERN, the Particle Data Group and other trusted sources
-
-## Run locally
+`index.html` is generated. Edit the files in `src/`, then run:
 
 ```bash
-python3 -m http.server 8080
+python3 src/build.py ../index.html
 ```
 
-Then open <http://localhost:8080>. No build step.
+See [features and tests](src/README.md), [sources](src/SOURCES.md), [limitations](src/KNOWN_LIMITATIONS.md) and the [test report](src/TEST_REPORT.md). No physicist has reviewed the content.
+
+Licensed under the [MIT License](LICENSE). Third party licences are in `src/vendor/`.
