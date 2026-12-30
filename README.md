@@ -2,7 +2,7 @@
 
 The particles of the Standard Model, what they make and how they behave, explained in plain words with interactive models.
 
-**Live site:** https://digital-builds-in.github.io/The-Quantum-Zoo/
+**Live site:** https://digital-builds-in.github.io/The-Quantum-zoo/
 
 `index.html` is generated. Edit the files in `src/`, then run:
 
