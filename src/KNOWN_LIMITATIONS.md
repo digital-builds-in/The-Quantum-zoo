@@ -15,5 +15,7 @@
 **Testing**
 - Not tried on real phones, real Safari, Firefox or with a screen reader.
 - No frame-rate or memory measurement on low-end hardware.
+- The page is one 1.5 MB file with a 3D home scene, so it starts more slowly than a small page. Lighthouse performance was 51 on a machine without a graphics chip.
+- YouTube links were taken from YouTube listing data on 26 December 2026 and could not be reopened from the test machine.
 - The knowledge map's in-page skip links are reported by the accessibility checker; they work and are a known false positive.
 - Muted text uses the secondary colour: the brief's muted shades are too faint to meet WCAG AA for small text.

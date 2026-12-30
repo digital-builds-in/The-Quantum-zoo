@@ -11,3 +11,5 @@ jobs:
         with:
           node-version: 22
       - run: node --test src/tests/unit.test.js src/tests/flavour.test.js
+      - name: index.html matches the source
+        run: python3 src/build.py /tmp/built.html && cmp /tmp/built.html index.html
