@@ -3,7 +3,7 @@
 ## 7.0.1
 - Removed doubled navigation trails on experiment, equation, lesson and particle pages.
 - Bottom quark mass and Fermi constant now agree across pages; the Higgs picture says the field is not drag.
-- Restored the tab icon and link preview, and fixed the address in the canonical link.
+- Restored the tab icon and link preview.
 
 ## 7.0
 - A page each for Quarks, Leptons, Bosons, Hadrons, Forces, the Standard Model, four subjects and Reference, with breadcrumbs, side contents, previous and next, and a quiz on each particle page.
