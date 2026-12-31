@@ -4,6 +4,15 @@ The particles of the Standard Model, what they make and how they behave, explain
 
 **Live site:** https://digital-builds-in.github.io/The-Quantum-zoo/
 
+![The Quantum Zoo home screen](screenshot.png)
+
+## What's inside
+
+- A particle atlas with a page for each particle
+- Animated, simplified pictures of how particles behave
+- Experiments, equations, lessons and revision practice
+- Search, bookmarks and progress kept in your browser
+
 `index.html` is generated. Edit the files in `src/`, then run:
 
 ```bash

@@ -7,14 +7,10 @@ Build one self-contained file that works offline, then open it in a browser:
 
     python3 build.py
 
-This writes `../index.html`, with fonts, three.js and KaTeX inside (licences in `vendor/`).
+Run this inside `src/`. It writes `../index.html`, with fonts, three.js and KaTeX inside (licences in `vendor/`).
 
-## Publish with GitHub Pages
-Keep the sources in `src/` and the built page at the repository root:
-
-1. Keep the old site: create a branch from the current `main`, for example `v1`.
-2. Put this folder in `src/`, then run `python3 src/build.py ../index.html`.
-3. Commit, push to `main`, and in Settings, Pages choose "Deploy from a branch", `main`, `/ (root)`.
+## Publishing
+GitHub Pages serves `main` from the repository root. After changing anything in `src/`, run `python3 src/build.py ../index.html` and commit the result. CI fails if `index.html` does not match the source.
 
 ## Languages
 JavaScript (the site), CSS (styles), HTML (page shell) and Python (the build script and the reference tests).
