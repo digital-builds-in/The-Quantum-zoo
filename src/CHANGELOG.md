@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.2
+- Faster first load: the 3D library, equation library and fonts are now separate files in `assets/`, loaded when needed. The page went from 1.6 MB to 0.43 MB.
+- `build.py --single` still makes one self-contained file.
+
 ## 7.0.1
 - Removed doubled navigation trails on experiment, equation, lesson and particle pages.
 - Bottom quark mass and Fermi constant now agree across pages; the Higgs picture says the field is not drag.
