@@ -16,7 +16,7 @@ The particles of the Standard Model, what they make and how they behave, explain
 `index.html` is generated. Edit the files in `src/`, then run:
 
 ```bash
-python3 src/build.py ../index.html
+python3 src/build.py ../index.html   # writes index.html and assets/
 ```
 
 See [features and tests](src/README.md), [sources](src/SOURCES.md), [limitations](src/KNOWN_LIMITATIONS.md) and the [test report](src/TEST_REPORT.md). No physicist has reviewed the content.

@@ -1,9 +1,11 @@
 'use strict';
 /* A small 3D stage on three.js with drag to rotate, wheel or pinch to zoom, and reset. three.js is only downloaded when a stage is first shown. */
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
-let threeP;/* the single-file build carries the library inside the page; the source version downloads it */
+/* Where each library comes from: inside the page (single-file build), in assets/ (the website), or a CDN (running src/) */
+let threeP;
 const inlineLib=id=>{const t=document.getElementById(id);if(!t)return false;const s=document.createElement('script');s.textContent=t.textContent;document.head.append(s);t.remove();return true};
-const loadThree=()=>threeP||(threeP=(window.THREE||inlineLib('lib-three')?Promise.resolve(window.THREE):import(THREE_URL)).catch(e=>{threeP=null;throw e}));
+const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('could not load '+src))};document.head.append(s)});
+const loadThree=()=>threeP||(threeP=(window.THREE||inlineLib('lib-three')?Promise.resolve():window.QZ_LIBS?addScript(QZ_LIBS+'three.js'):import(THREE_URL).then(m=>{window.THREE=m})).then(()=>window.THREE).catch(e=>{threeP=null;throw e}));
 async function stage3d(host,build,{dist=6,auto=true,fallback,tilt=.35,yaw=.6,dust:motes=true,fit=0}={}){
   host.innerHTML='<div class="skel"><p class="cap">Loading the 3D view…</p></div>';
   const fail=()=>{host.innerHTML='';if(fallback)fallback(host);else host.innerHTML='<p style="padding:16px">3D is not available on this device. The text beside this view explains the same idea.</p>'};

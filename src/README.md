@@ -5,19 +5,19 @@ An interactive museum and laboratory of quantum physics, by Digital Builds.
 ## Run it
 Build one self-contained file that works offline, then open it in a browser:
 
-    python3 build.py
+    python3 build.py ../index.html
 
 Run this inside `src/`. It writes `../index.html`, with fonts, three.js and KaTeX inside (licences in `vendor/`).
 
 ## Publishing
-GitHub Pages serves `main` from the repository root. After changing anything in `src/`, run `python3 src/build.py ../index.html` and commit the result. CI fails if `index.html` does not match the source.
+GitHub Pages serves `main` from the repository root. After changing anything in `src/`, run `python3 src/build.py ../index.html` and commit `index.html` and `assets/`. CI fails if they do not match the source. For one self-contained file, add `--single` and choose another output path.
 
 ## Languages
 JavaScript (the site), CSS (styles), HTML (page shell) and Python (the build script and the reference tests).
 
 ## Files
     index.html            page shell, navigation, search dialog
-    build.py              packs everything into one file
+    build.py              builds index.html and assets/ (--single: one file)
     css/base.css          dark and light themes, responsive layout, motion
     css/gallery.css       top bar and opening screen
     js/data*.js           particles, lessons, glossary, videos, advanced lessons
